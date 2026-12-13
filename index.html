@@ -746,6 +746,14 @@
       @keyframes mbeq { 0%,100% { height: 3px; } 50% { height: 12px; } }
       @media (prefers-reduced-motion: reduce) { .music-btn .mb-bars i { animation: none; height: 8px; } }
     }
+
+    /* crédit discret sur les photos sous licence CC BY */
+    .card-img { position: relative; }
+    .photo-credit { position: absolute; right: 6px; bottom: 6px; z-index: 2;
+      padding: 2px 6px; border-radius: 3px; background: rgba(12,26,51,.55);
+      font-family: var(--texte); font-size: 10px; line-height: 1.3; color: rgba(255,255,255,.92);
+      cursor: pointer; }
+    .photo-credit:hover { background: rgba(12,26,51,.8); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -1024,7 +1032,7 @@
       <div class="cards">
 
         <a class="card" data-arr="1er" href="https://www.kunitoraya.com/" target="_blank" rel="noopener">
-          <div class="card-img"><img src="Kunitoraya.jpg" alt="Kunitoraya" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
+          <div class="card-img"><img src="Kunitoraya.jpg" alt="Kunitoraya" loading="lazy" onerror="this.parentElement.classList.add('hidden')"><span class="photo-credit" data-href="https://commons.wikimedia.org/wiki/File:Kunitoraya,_5_Rue_Villedo_75001_Paris,_France_01.jpg" title="Photo recadrée, via Wikimedia Commons">© Guilhem Vellut · CC BY 2.0</span></div>
           <div class="card-body"><div class="card-name">Kunitoraya</div><div class="card-meta"><span class="tag tag-arr">1<sup>er</sup> · rue Villedo</span><span class="tag tag-cuisine" data-i18n="t-japonais">Japonais</span></div></div>
         </a>
 
@@ -1054,7 +1062,7 @@
         </a>
 
         <a class="card" data-arr="10e" href="https://lepetitcambodge.fr/" target="_blank" rel="noopener">
-          <div class="card-img"><img src="Le%20Petit%20Cambodge.jpg" alt="Le Petit Cambodge" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
+          <div class="card-img"><img src="Le%20Petit%20Cambodge.jpg" alt="Le Petit Cambodge" loading="lazy" onerror="this.parentElement.classList.add('hidden')"><span class="photo-credit" data-href="https://commons.wikimedia.org/wiki/File:F9146_Paris_10e_rue_Bichat_cafe_Le_petit_Cambodge_rwk.jpg" title="Photo recadrée, via Wikimedia Commons">© Mbzt · CC BY 4.0</span></div>
           <div class="card-body"><div class="card-name">Le Petit Cambodge</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue Alibert</span><span class="tag tag-cuisine" data-i18n="t-cambodgien">Cambodgien</span></div></div>
         </a>
 
@@ -1074,7 +1082,7 @@
         </a>
 
         <a class="card" data-arr="panoramas" href="https://gyozabar.fr/" target="_blank" rel="noopener">
-          <div class="card-img"><img src="Gyoza%20Bar.jpg" alt="Gyoza Bar" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
+          <div class="card-img"><img src="Gyoza%20Bar.jpg" alt="Gyoza Bar" loading="lazy" onerror="this.parentElement.classList.add('hidden')"><span class="photo-credit" data-href="https://commons.wikimedia.org/wiki/File:Gyoza_@_Gyoza_Bar_@_Paris_(15271572889).jpg" title="Photo recadrée, via Wikimedia Commons">© Guilhem Vellut · CC BY 2.0</span></div>
           <div class="card-body"><div class="card-name">Gyoza Bar</div><div class="card-meta"><span class="tag tag-arr">Passage des Panoramas</span><span class="tag tag-cuisine" data-i18n="t-japonais">Japonais</span></div></div>
         </a>
 
@@ -1263,16 +1271,6 @@
 <audio id="bg-music" src="musique-fond.mp3" loop preload="none"></audio>
 <footer>
   <div data-i18n="footer">Les Bonnes Tables · Mise à jour 2026</div>
-  <div class="credits">Photos via Wikimedia Commons :
-    <a href="https://commons.wikimedia.org/wiki/File:Kunitoraya,_5_Rue_Villedo_75001_Paris,_France_01.jpg" target="_blank" rel="noopener">Kunitoraya</a> et
-    <a href="https://commons.wikimedia.org/wiki/File:Gyoza_@_Gyoza_Bar_@_Paris_(15271572889).jpg" target="_blank" rel="noopener">Gyoza Bar</a> © Guilhem Vellut,
-    <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> ·
-    <a href="https://commons.wikimedia.org/wiki/File:F9146_Paris_10e_rue_Bichat_cafe_Le_petit_Cambodge_rwk.jpg" target="_blank" rel="noopener">Le Petit Cambodge</a> © Mbzt,
-    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ·
-    <a href="https://commons.wikimedia.org/wiki/File:Maison_de_la_Culture_Arm%C3%A9nienne_(Paris)_-_2.JPG" target="_blank" rel="noopener">Maison de la Culture Arménienne</a> : Benoît Prieur,
-    <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> ·
-    Photos recadrées.
-  </div>
 </footer>
 
 <script>
@@ -1511,6 +1509,10 @@
     window.setLang = function () { const r = origSetLang.apply(this, arguments); render(!audio.paused); return r; };
     render(false);
   })();
+  /* crédit photo : ouvre la page source sans ouvrir la fiche du restaurant */
+  document.querySelectorAll('.photo-credit').forEach(c => c.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation(); window.open(c.dataset.href, '_blank', 'noopener');
+  }));
 </script>
 
 </body>
