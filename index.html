@@ -670,6 +670,10 @@
     /* boutons Paris / Lorient de même largeur, texte bien centré */
     .city-switcher { display: grid; grid-template-columns: 1fr 1fr; width: max-content; margin: 0 auto; }
     .city-btn { text-indent: .2em; }
+
+    /* liseré blanc plus fin autour des villes */
+    .city-btn { border-width: 1px; }
+    .city-btn + .city-btn { border-left: none; }
   </style>
 </head>
 <body>
