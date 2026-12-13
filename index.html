@@ -558,6 +558,32 @@
     .card-img:has(img[src^="http"]) { background: repeating-linear-gradient(180deg, #e3eaf4 0 12px, #fff 12px 24px); }
     .card-img.hidden::after,
     .card-img:has(img[src^="http"])::after { opacity: .9; font-size: 34px; }
+
+    /* ── Allègement des lignes ── */
+    /* bas du bandeau : un liseré fin au lieu d'un gros bloc de rayures */
+    .hero { padding-bottom: 70px; }
+    .hero::after {
+      height: 9px;
+      background: repeating-linear-gradient(180deg, var(--blanc) 0 2px, transparent 2px 7px);
+      opacity: .55;
+      bottom: 14px;
+    }
+    /* barre de filtres : filets fins et boutons plus légers */
+    .filters-wrap { border-bottom: 1px solid var(--border); box-shadow: 0 4px 14px rgba(20,40,75,.05); }
+    .filters-row + .filters-row { border-top: none; padding-top: 2px; }
+    .filter-btn { border: 1px solid rgba(20,40,75,.18); }
+    .filter-btn:hover { border-color: var(--rouge); }
+    /* titres de rubrique : un petit trait rouge au lieu des trois rayures */
+    .category-emoji { border: 1px solid var(--border); background: var(--blanc); }
+    .category-line { width: 48px; height: 3px; background: var(--rouge); opacity: 1; margin: 4px 0 28px 62px; border-radius: 2px; }
+    /* pied de page : liseré fin */
+    footer { padding-top: 34px; }
+    footer::before { height: 9px; top: 12px; background: repeating-linear-gradient(180deg, var(--blanc) 0 2px, transparent 2px 7px); opacity: .35; }
+    @media (max-width: 600px) {
+      .hero { padding-bottom: 56px; }
+      .hero::after { bottom: 10px; }
+      .category-line { margin-left: 52px; }
+    }
   </style>
 </head>
 <body>
