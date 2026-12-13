@@ -630,6 +630,46 @@
       .tag { font-size: 11.5px; }
       .tag-maps { font-size: 11px; }
     }
+
+    /* ── Smartphones ── */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    /* sur écran tactile, pas d'effet de survol qui reste « collé » après un appui */
+    @media (hover: none) {
+      a.card:hover, .card:hover { transform: none; box-shadow: 0 1px 3px rgba(20,40,75,.07), 0 6px 18px rgba(20,40,75,.06); }
+      .card:hover .card-img img, a.card:hover .card-img img { filter: contrast(1.05) saturate(1.06) sepia(.06) brightness(1.02); transform: none; }
+      a.card:active, .card:active { transform: scale(.985); }
+    }
+    @media (max-width: 600px) {
+      /* boutons assez grands pour le doigt */
+      .lang-btn { font-size: 20px; padding: 9px 7px; }
+      .lang-switcher { top: 10px; right: 10px; }
+      .city-btn { min-height: 44px; padding: 12px 24px 10px; font-size: 13px; }
+      .filters-wrap { padding: 0 0 0 12px; }
+      .filters-row { padding: 9px 0; gap: 6px; padding-right: 28px;
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+                mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+        scroll-padding-left: 12px; }
+      .filters-row + .filters-row { padding-top: 0; }
+      .filter-label { font-size: 12px; padding-right: 4px; }
+      .filter-btn { min-height: 34px; padding: 7px 12px 5px; font-size: 12px; }
+      .filters-row.arr-row .filter-btn { min-height: 32px; padding: 6px 10px 4px; font-size: 12px; }
+      /* textes lisibles */
+      .card-name { font-size: .84rem; }
+      .tag { font-size: 13px; }
+      .tag sup, .filter-btn sup { font-size: .7em; }
+      .tag-maps { font-size: 13px; padding: 8px 0 4px; margin: 0 0 -4px; }
+      footer .credits { font-size: 12px; line-height: 1.8; padding: 0 4px; }
+      footer { font-size: 11.5px; }
+    }
+    @media (max-width: 380px) {
+      .card-name { font-size: .8rem; letter-spacing: .02em; }
+      .tag { font-size: 12.5px; }
+      .city-btn { padding: 12px 18px 10px; }
+    }
+
+    /* boutons Paris / Lorient de même largeur, texte bien centré */
+    .city-switcher { display: grid; grid-template-columns: 1fr 1fr; width: max-content; margin: 0 auto; }
+    .city-btn { text-indent: .2em; }
   </style>
 </head>
 <body>
