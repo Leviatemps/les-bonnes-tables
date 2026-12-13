@@ -704,6 +704,24 @@
       .category-title { font-size: 1rem; letter-spacing: .1em; }
       .category-line { margin: 5px 0 16px 40px; }
     }
+
+    /* ── Filtres en menus déroulants sur smartphone ── */
+    .filters-mobile { display: none; }
+    @media (max-width: 600px) {
+      .filters-wrap { padding: 0 12px; }
+      .filters-row { display: none !important; }
+      .filters-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; padding: 10px 0; }
+      .fm-field { position: relative; display: block; }
+      .fm-cap { position: absolute; top: 7px; left: 12px; pointer-events: none;
+        font-family: var(--titre); font-weight: 700; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--rouge); }
+      .fm-select { -webkit-appearance: none; appearance: none; width: 100%; height: 52px; margin: 0;
+        padding: 21px 32px 5px 12px; border: 1px solid var(--border); border-radius: 8px;
+        background: var(--blanc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314284b' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;
+        font-family: var(--titre); font-weight: 600; font-size: 16px; color: var(--marine);
+        text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+      .fm-select:focus { outline: none; border-color: var(--marine); box-shadow: 0 0 0 3px rgba(20,40,75,.12); }
+      .fm-field.is-active .fm-select { border-color: var(--marine); background-color: #eef2f8; }
+    }
   </style>
 </head>
 <body>
@@ -1397,6 +1415,48 @@
       section.style.display = sectionHasVisible ? '' : 'none';
     });
   }
+  /* ── Filtres en menus déroulants sur smartphone ── */
+  (function () {
+    const wrap = document.getElementById('filters-wrap');
+    const box = document.createElement('div');
+    box.className = 'filters-mobile';
+    function make(rowId) {
+      const row = document.getElementById(rowId);
+      const btns = [...row.querySelectorAll('.filter-btn')];
+      const field = document.createElement('label');
+      field.className = 'fm-field';
+      const cap = document.createElement('span');
+      cap.className = 'fm-cap';
+      const sel = document.createElement('select');
+      sel.className = 'fm-select';
+      field.append(cap, sel);
+      box.appendChild(field);
+      sel.addEventListener('change', () => btns[+sel.value].click());
+      return function sync() {
+        cap.textContent = row.querySelector('.filter-label').textContent;
+        sel.setAttribute('aria-label', cap.textContent);
+        sel.innerHTML = '';
+        let active = 0;
+        btns.forEach((b, i) => {
+          const o = document.createElement('option');
+          o.value = i;
+          o.textContent = b.textContent.trim();
+          if (b.classList.contains('active')) active = i;
+          sel.appendChild(o);
+        });
+        sel.value = active;
+        field.classList.toggle('is-active', active !== 0);
+      };
+    }
+    const syncs = [make('row-cuisine'), make('row-arr')];
+    wrap.appendChild(box);
+    const syncAll = () => syncs.forEach(s => s());
+    ['setCat', 'setArr', 'setLang', 'switchCity'].forEach(name => {
+      const orig = window[name];
+      window[name] = function () { const r = orig.apply(this, arguments); syncAll(); return r; };
+    });
+    syncAll();
+  })();
 </script>
 
 </body>
