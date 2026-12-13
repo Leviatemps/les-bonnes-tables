@@ -590,6 +590,10 @@
     .hero { padding-bottom: 56px; }
     footer { padding-top: 28px; }
     @media (max-width: 600px) { .hero { padding-bottom: 44px; } }
+
+    /* crédits photos */
+    footer .credits { margin-top: 10px; font-family: var(--texte); font-size: 10.5px; letter-spacing: 0; text-transform: none; line-height: 1.6; color: rgba(255,255,255,.55); max-width: 760px; margin-left: auto; margin-right: auto; }
+    footer .credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -868,7 +872,7 @@
       <div class="cards">
 
         <a class="card" data-arr="1er" href="https://www.kunitoraya.com/" target="_blank" rel="noopener">
-          <div class="card-img"><img src="https://images.unsplash.com/photo-jOFGlU-vpY8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Kunitoraya" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
+          <div class="card-img"><img src="Kunitoraya.jpg" alt="Kunitoraya" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Kunitoraya</div><div class="card-meta"><span class="tag tag-arr">1<sup>er</sup> · rue Villedo</span><span class="tag tag-cuisine" data-i18n="t-japonais">Japonais</span></div></div>
         </a>
 
@@ -898,7 +902,7 @@
         </a>
 
         <a class="card" data-arr="10e" href="https://lepetitcambodge.fr/" target="_blank" rel="noopener">
-          <div class="card-img"><img src="https://images.unsplash.com/photo-1562802378-063ec186a863?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Le Petit Cambodge" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
+          <div class="card-img"><img src="Le%20Petit%20Cambodge.jpg" alt="Le Petit Cambodge" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Petit Cambodge</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue Alibert</span><span class="tag tag-cuisine" data-i18n="t-cambodgien">Cambodgien</span></div></div>
         </a>
 
@@ -918,7 +922,7 @@
         </a>
 
         <a class="card" data-arr="panoramas" href="https://gyozabar.fr/" target="_blank" rel="noopener">
-          <div class="card-img"><img src="https://images.unsplash.com/photo-jOFGlU-vpY8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Gyoza Bar" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
+          <div class="card-img"><img src="Gyoza%20Bar.jpg" alt="Gyoza Bar" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Gyoza Bar</div><div class="card-meta"><span class="tag tag-arr">Passage des Panoramas</span><span class="tag tag-cuisine" data-i18n="t-japonais">Japonais</span></div></div>
         </a>
 
@@ -940,7 +944,7 @@
         </a>
 
         <div class="card" data-arr="9e">
-          <div class="card-img"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Maison de la Culture Arménienne" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
+          <div class="card-img"><img src="Maison%20de%20la%20Culture%20Armenienne.jpg" alt="Maison de la Culture Arménienne" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Maison de la Culture Arménienne</div><div class="card-meta"><span class="tag tag-arr">9<sup>e</sup> · rue Bleue</span><span class="tag tag-cuisine" data-i18n="t-armenien">Arménien</span></div></div>
         </div>
 
@@ -1101,7 +1105,19 @@
 
 </main>
 
-<footer data-i18n="footer">Les Bonnes Tables · Mise à jour 2026</footer>
+<footer>
+  <div data-i18n="footer">Les Bonnes Tables · Mise à jour 2026</div>
+  <div class="credits">Photos via Wikimedia Commons :
+    <a href="https://commons.wikimedia.org/wiki/File:Kunitoraya,_5_Rue_Villedo_75001_Paris,_France_01.jpg" target="_blank" rel="noopener">Kunitoraya</a> et
+    <a href="https://commons.wikimedia.org/wiki/File:Gyoza_@_Gyoza_Bar_@_Paris_(15271572889).jpg" target="_blank" rel="noopener">Gyoza Bar</a> © Guilhem Vellut,
+    <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> ·
+    <a href="https://commons.wikimedia.org/wiki/File:F9146_Paris_10e_rue_Bichat_cafe_Le_petit_Cambodge_rwk.jpg" target="_blank" rel="noopener">Le Petit Cambodge</a> © Mbzt,
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ·
+    <a href="https://commons.wikimedia.org/wiki/File:Maison_de_la_Culture_Arm%C3%A9nienne_(Paris)_-_2.JPG" target="_blank" rel="noopener">Maison de la Culture Arménienne</a> : Benoît Prieur,
+    <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> ·
+    Photos recadrées.
+  </div>
+</footer>
 
 <script>
   /* ── Translations ── */
