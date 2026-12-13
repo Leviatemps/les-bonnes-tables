@@ -749,6 +749,10 @@
       .music-btn.playing .mb-icon { display: none; }
       @keyframes mbeq { 0%,100% { height: 3px; } 50% { height: 12px; } }
       @media (prefers-reduced-motion: reduce) { .music-btn .mb-bars i { animation: none; height: 8px; } }
+      /* bouton rond, note seule */
+      .music-btn { width: 46px; height: 46px; padding: 0; justify-content: center; }
+      .music-btn .mb-label { display: none; }
+      .music-btn .mb-icon { font-size: 18px; }
     }
 
     /* crédit discret sur les photos sous licence CC BY */
@@ -1509,6 +1513,7 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       const en = document.documentElement.lang === 'en';
       label.textContent = on ? (en ? 'Pause' : 'Pause') : (en ? 'Music' : 'Musique');
+      btn.title = on ? (en ? 'Pause the music' : 'Couper la musique') : (en ? 'Play music' : 'Activer la musique');
       btn.setAttribute('aria-label', on ? (en ? 'Pause background music' : 'Couper la musique de fond') : (en ? 'Play background music' : 'Activer la musique de fond'));
     }
     btn.addEventListener('click', () => {
