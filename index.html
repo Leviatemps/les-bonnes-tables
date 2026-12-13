@@ -677,6 +677,33 @@
 
     /* plus d'ancre au-dessus du titre */
     .hero h1::before { content: none; display: none; }
+
+    /* ── Proportions et écarts ── */
+    /* haut de page plus compact, titre moins étiré */
+    .hero { padding: 64px 24px 52px; }
+    .hero h1 { font-size: clamp(2.2rem, 5.2vw, 3.4rem); letter-spacing: .12em; margin-bottom: 14px; }
+    .hero-sub { margin-bottom: 26px; }
+    /* filtres alignés sur la grille des fiches */
+    .filters-wrap { padding: 0 24px; }
+    .filters-row { max-width: 1192px; }
+    /* rubriques : titre plus mesuré, trait rouge collé au titre */
+    .main { padding-top: 40px; }
+    .category { margin-bottom: 52px; }
+    .category-header { gap: 12px; margin-bottom: 0; }
+    .category-emoji { width: 34px; height: 34px; font-size: 16px; }
+    .category-title { font-size: 1.2rem; letter-spacing: .12em; padding-top: 4px; }
+    .category-line { width: 36px; height: 2px; margin: 6px 0 20px 46px; }
+    @media (max-width: 600px) {
+      .hero { padding: 54px 18px 40px; }
+      .hero h1 { font-size: clamp(1.9rem, 9vw, 2.3rem); letter-spacing: .09em; }
+      .filters-wrap { padding: 0 0 0 12px; }
+      .main { padding-top: 26px; }
+      .category { margin-bottom: 36px; }
+      .category-emoji { width: 30px; height: 30px; font-size: 14px; }
+      .category-header { gap: 10px; }
+      .category-title { font-size: 1rem; letter-spacing: .1em; }
+      .category-line { margin: 5px 0 16px 40px; }
+    }
   </style>
 </head>
 <body>
