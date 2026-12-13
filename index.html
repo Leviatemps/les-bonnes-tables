@@ -758,6 +758,55 @@
       font-family: var(--texte); font-size: 10px; line-height: 1.3; color: rgba(255,255,255,.92);
       cursor: pointer; }
     .photo-credit:hover { background: rgba(12,26,51,.8); text-decoration: underline; }
+
+    /* ── Recherche, carte et message vide ── */
+    .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 34px; }
+    .search-box { flex: 1; position: relative; display: flex; align-items: center; }
+    .sb-icon { position: absolute; left: 14px; width: 17px; height: 17px; color: var(--muted); pointer-events: none; }
+    #search-input { width: 100%; height: 46px; padding: 0 40px 0 42px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--blanc); font-family: var(--texte); font-size: 16px; color: var(--text); -webkit-appearance: none; appearance: none; }
+    #search-input::placeholder { color: #8a95a8; font-style: italic; }
+    #search-input:focus { outline: none; border-color: var(--marine); box-shadow: 0 0 0 3px rgba(20,40,75,.12); }
+    #search-input::-webkit-search-cancel-button { display: none; }
+    .search-clear { position: absolute; right: 6px; width: 34px; height: 34px; border: none; background: none;
+      font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; border-radius: 50%; }
+    .search-clear:hover { background: var(--ecume); color: var(--marine); }
+    .view-switch { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--blanc); flex-shrink: 0; }
+    .vs-btn { height: 44px; padding: 0 18px; border: none; background: none; cursor: pointer;
+      font-family: var(--titre); font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--marine); }
+    .vs-btn + .vs-btn { border-left: 1px solid var(--border); }
+    .vs-btn.active { background: var(--marine); color: var(--blanc); }
+    .map-wrap { position: relative; margin-bottom: 40px; }
+    #map { height: calc(100vh - 230px); min-height: 420px; max-height: 760px; border-radius: 10px; border: 1px solid var(--border); background: #e8edf3; z-index: 0; }
+    .locate-btn { position: absolute; top: 12px; right: 12px; z-index: 500; height: 38px; padding: 0 14px; border: 1px solid rgba(20,40,75,.2);
+      border-radius: 6px; background: var(--blanc); box-shadow: 0 2px 8px rgba(20,40,75,.15); cursor: pointer;
+      font-family: var(--titre); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--marine); }
+    .locate-btn:hover { color: var(--rouge); }
+    .main.map-mode .city-content { display: none !important; }
+    .empty-msg { text-align: center; padding: 40px 20px 60px; color: var(--muted); font-family: var(--texte); font-style: italic; font-size: 17px; }
+    .empty-msg button { margin-top: 14px; height: 40px; padding: 0 18px; border: 1px solid var(--marine); border-radius: 6px; background: none;
+      cursor: pointer; font-family: var(--titre); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--marine); font-style: normal; }
+    .empty-msg button:hover { background: var(--marine); color: var(--blanc); }
+    /* repères et bulles de la carte */
+    .bt-pin { width: 18px; height: 18px; border-radius: 50%; background: var(--rouge); border: 3px solid var(--blanc); box-shadow: 0 1px 5px rgba(0,0,0,.35); }
+    .bt-me { width: 16px; height: 16px; border-radius: 50%; background: #2a7de1; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(42,125,225,.25); }
+    .leaflet-popup-content-wrapper { border-radius: 8px; }
+    .leaflet-popup-content { margin: 0; width: 220px !important; }
+    .bt-pop img { display: block; width: 100%; height: 118px; object-fit: cover; border-radius: 8px 8px 0 0; }
+    .bt-pop .bp-body { padding: 10px 12px 12px; }
+    .bt-pop .bp-name { font-family: var(--titre); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--marine); }
+    .bt-pop .bp-meta { margin-top: 4px; font-family: var(--texte); font-style: italic; font-size: 13px; color: var(--muted); }
+    .bt-pop .bp-links { margin-top: 8px; display: flex; gap: 14px; font-family: var(--texte); font-size: 13px; }
+    .bt-pop .bp-links a { color: var(--rouge); text-decoration: none; }
+    .bt-pop .bp-links a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .toolbar { gap: 8px; margin-bottom: 22px; }
+      #search-input { height: 44px; font-size: 16px; padding-left: 38px; }
+      .sb-icon { left: 12px; }
+      .vs-btn { padding: 0 12px; font-size: 11.5px; }
+      .vs-btn span[aria-hidden] { display: none; }
+      #map { height: calc(100vh - 260px); min-height: 360px; border-radius: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -812,6 +861,25 @@
 
 <!-- ── MAIN ── -->
 <main class="main">
+  <div class="toolbar">
+    <label class="search-box">
+      <svg class="sb-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="search-input" placeholder="Nom, rue, cuisine…" autocomplete="off" enterkeyhint="search" />
+      <button type="button" class="search-clear" id="search-clear" aria-label="Effacer la recherche" hidden>×</button>
+    </label>
+    <div class="view-switch" role="group" aria-label="Affichage">
+      <button type="button" class="vs-btn active" data-view="list" aria-pressed="true"><span aria-hidden="true">☰</span> <span class="vs-lbl" data-l="list">Liste</span></button>
+      <button type="button" class="vs-btn" data-view="map" aria-pressed="false"><span aria-hidden="true">⌖</span> <span class="vs-lbl" data-l="map">Carte</span></button>
+    </div>
+  </div>
+  <div class="map-wrap" id="map-wrap" hidden>
+    <div id="map" role="region" aria-label="Carte des adresses"></div>
+    <button type="button" class="locate-btn" id="locate-btn"><span aria-hidden="true">◎</span> <span data-l="locate">Autour de moi</span></button>
+  </div>
+  <div class="empty-msg" id="empty-msg" hidden>
+    <p data-l="empty">Aucune adresse ne correspond à ces filtres.</p>
+    <button type="button" id="reset-all" data-l="reset">Tout réafficher</button>
+  </div>
 
   <!-- ══════════ PARIS ══════════ -->
   <div class="city-content visible" id="city-paris">
@@ -825,133 +893,133 @@
       <div class="category-line"></div>
       <div class="cards">
 
-        <div class="card" data-arr="1er">
+        <div class="card" data-lat="48.86164" data-lng="2.34244" data-arr="1er">
           <div class="card-img"><img src="Courtial.jpg" alt="Courtial" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Courtial</div><div class="card-meta"><span class="tag tag-arr">1<sup>er</sup> · rue Sauval</span></div></div>
         </div>
 
-        <a class="card" data-arr="1er" href="https://www.lecomptoirdespetitschamps.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.86643" data-lng="2.33797" data-arr="1er" href="https://www.lecomptoirdespetitschamps.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Comptoir%20des%20Petits%20Champs.jpg" alt="Le Comptoir des Petits Champs" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Comptoir des Petits Champs</div><div class="card-meta"><span class="tag tag-arr">1<sup>er</sup> · rue des Petits Champs</span></div></div>
         </a>
 
-        <a class="card" data-arr="2e" href="https://commeunbouillon.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87014" data-lng="2.33584" data-arr="2e" href="https://commeunbouillon.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Comme%20un%20bouillon.jpg" alt="Comme un bouillon" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Comme un bouillon</div><div class="card-meta"><span class="tag tag-arr">2<sup>e</sup> · rue de Choiseul</span></div></div>
         </a>
 
-        <a class="card" data-arr="2e" href="https://www.publichouseparis.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.86996" data-lng="2.33032" data-arr="2e" href="https://www.publichouseparis.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Public%20House.jpg" alt="Public House" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Public House</div><div class="card-meta"><span class="tag tag-arr">2<sup>e</sup> · rue Daunou</span></div></div>
         </a>
 
-        <a class="card" data-arr="panoramas" href="https://clubcochon.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87058" data-lng="2.34149" data-arr="panoramas" href="https://clubcochon.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Club%20Cochon.jpg" alt="Club Cochon" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Club Cochon</div><div class="card-meta"><span class="tag tag-arr">Passage des Panoramas</span></div></div>
         </a>
 
-        <a class="card" data-arr="3e" href="https://www.lepetitmarche.eu/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85729" data-lng="2.36605" data-arr="3e" href="https://www.lepetitmarche.eu/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Petit%20Marche.jpg" alt="Le Petit Marché" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Petit Marché</div><div class="card-meta"><span class="tag tag-arr">3<sup>e</sup> · rue de Béarn</span></div></div>
         </a>
 
-        <a class="card" data-arr="6e" href="https://www.chezfernand-guisarde.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85183" data-lng="2.33443" data-arr="6e" href="https://www.chezfernand-guisarde.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Chez%20Fernand.jpg" alt="Chez Fernand" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Chez Fernand</div><div class="card-meta"><span class="tag tag-arr">6<sup>e</sup> · rue Guisarde</span></div></div>
         </a>
 
-        <a class="card" data-arr="7e" href="https://lavillareine.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85269" data-lng="2.30895" data-arr="7e" href="https://lavillareine.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Villa%20Reine.jpg" alt="La Villa Reine" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Villa Reine</div><div class="card-meta"><span class="tag tag-arr">7<sup>e</sup> · av. Duquesne</span></div></div>
         </a>
 
-        <a class="card" data-arr="7e" href="https://www.fontaine-de-mars.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85844" data-lng="2.30256" data-arr="7e" href="https://www.fontaine-de-mars.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Fontaine%20de%20Mars.jpg" alt="La Fontaine de Mars" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Fontaine de Mars</div><div class="card-meta"><span class="tag tag-arr">7<sup>e</sup> · rue Saint-Dominique</span></div></div>
         </a>
 
-        <a class="card" data-arr="7e" href="https://www.leptittroquet.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85715" data-lng="2.30318" data-arr="7e" href="https://www.leptittroquet.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20P'tit%20Troquet.jpg" alt="Le P'tit Troquet" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le P'tit Troquet</div><div class="card-meta"><span class="tag tag-arr">7<sup>e</sup> · rue de l'Exposition</span></div></div>
         </a>
 
 
-        <div class="card" data-arr="9e">
+        <div class="card" data-lat="48.87211" data-lng="2.3449" data-arr="9e">
           <div class="card-img"><img src="Les%20Invisibles.jpg" alt="Les Invisibles" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Les Invisibles</div><div class="card-meta"><span class="tag tag-arr">9<sup>e</sup> · Cité Bergère</span></div></div>
         </div>
 
-        <a class="card" data-arr="9e" href="https://pristineparis.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87635" data-lng="2.34111" data-arr="9e" href="https://pristineparis.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Pristine.jpg" alt="Pristine" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Pristine</div><div class="card-meta"><span class="tag tag-arr">9<sup>e</sup> · rue de Maubeuge</span></div></div>
         </a>
 
-        <a class="card" data-arr="9e" href="https://www.lesfilsamaman.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87351" data-lng="2.34376" data-arr="9e" href="https://www.lesfilsamaman.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Les%20Fils%20a%20Maman.jpg" alt="Les Fils à Maman" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Les Fils à Maman</div><div class="card-meta"><span class="tag tag-arr">9<sup>e</sup> · rue Geoffroy Marie</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://www.restaurantlechardon.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87105" data-lng="2.35793" data-arr="10e" href="https://www.restaurantlechardon.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Chardon.jpg" alt="Le Chardon" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Chardon</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue Bouchardon</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://www.restaurantlepetitchardon.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87068" data-lng="2.35944" data-arr="10e" href="https://www.restaurantlepetitchardon.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Petit%20Chardon.jpg" alt="Le Petit Chardon" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Petit Chardon</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue du Château d'Eau</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://lanouvellegarde.com/en/brasserie-dubillot/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.86809" data-lng="2.35195" data-arr="10e" href="https://lanouvellegarde.com/en/brasserie-dubillot/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Dubillot.jpg" alt="Dubillot" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Dubillot</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue Saint-Denis</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://www.bouillon-julien.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87054" data-lng="2.35322" data-arr="10e" href="https://www.bouillon-julien.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Bouillon%20Julien.jpg" alt="Bouillon Julien" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Bouillon Julien</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue du Fg Saint-Denis</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://willette.zensites.zenchef.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87382" data-lng="2.34516" data-arr="10e" href="https://willette.zensites.zenchef.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Willette.jpg" alt="Willette" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Willette</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue de Trévise</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://www.brigadedutigre.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.8735" data-lng="2.34807" data-arr="10e" href="https://www.brigadedutigre.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Brigade%20du%20Tigre.jpg" alt="Brigade du Tigre" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Brigade du Tigre</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue du Fg Poissonnière</span></div></div>
         </a>
 
-        <a class="card" data-arr="13e" href="https://boria-paris.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.82487" data-lng="2.36978" data-arr="13e" href="https://boria-paris.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Boria.jpg" alt="Boria" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Boria</div><div class="card-meta"><span class="tag tag-arr">13<sup>e</sup> · rue du Château-des-Rentiers</span></div></div>
         </a>
 
-        <a class="card" data-arr="14e" href="https://www.brutus-creperies.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.83916" data-lng="2.32301" data-arr="14e" href="https://www.brutus-creperies.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Creperie%20Brutus.jpg" alt="Crêperie Brutus" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Crêperie Brutus</div><div class="card-meta"><span class="tag tag-arr">14<sup>e</sup> · rue de la Gaîté</span></div></div>
         </a>
 
-        <a class="card" data-arr="15e" href="https://www.facebook.com/labreuvoir75015" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85194" data-lng="2.28895" data-arr="15e" href="https://www.facebook.com/labreuvoir75015" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="L'Abreuvoir" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">L'Abreuvoir</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · rue du Dr Finlay</span></div></div>
         </a>
 
-        <a class="card" data-arr="15e" href="https://www.lacantinelourmel.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85012" data-lng="2.29205" data-arr="15e" href="https://www.lacantinelourmel.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Cantine%20Lourmel.jpg" alt="La Cantine Lourmel" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Cantine Lourmel</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · rue de Lourmel</span></div></div>
         </a>
 
-        <a class="card" data-arr="15e" href="https://bistromonreve.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.84021" data-lng="2.28537" data-arr="15e" href="https://bistromonreve.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Bistro%20Mon%20Reve.jpg" alt="Bistro Mon Rêve" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Bistro Mon Rêve</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · av. Félix Faure</span></div></div>
         </a>
 
-        <a class="card" data-arr="15e" href="https://www.lacabane47.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85063" data-lng="2.30057" data-arr="15e" href="https://www.lacabane47.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Cabane%2047.jpg" alt="La Cabane 47" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Cabane 47</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · av. de la Motte-Picquet</span></div></div>
         </a>
 
-        <a class="card" data-arr="18e" href="https://restaurant-montcalm.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.89283" data-lng="2.33707" data-arr="18e" href="https://restaurant-montcalm.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Montcalm.jpg" alt="Montcalm" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Montcalm</div><div class="card-meta"><span class="tag tag-arr">18<sup>e</sup> · rue Montcalm</span></div></div>
         </a>
@@ -968,57 +1036,57 @@
       <div class="category-line"></div>
       <div class="cards">
 
-        <a class="card" data-arr="panoramas" href="https://racinesparis.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87125" data-lng="2.34179" data-arr="panoramas" href="https://racinesparis.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Racines.jpg" alt="Racines" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Racines</div><div class="card-meta"><span class="tag tag-arr">Passage des Panoramas</span></div></div>
         </a>
 
-        <a class="card" data-arr="2e" href="https://www.bigmammagroup.com/en/trattorias/pizzeria-popolare" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.86809" data-lng="2.3433" data-arr="2e" href="https://www.bigmammagroup.com/en/trattorias/pizzeria-popolare" target="_blank" rel="noopener">
           <div class="card-img"><img src="Popolare.jpg" alt="Popolare" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Popolare</div><div class="card-meta"><span class="tag tag-arr">2<sup>e</sup> · rue Réaumur</span></div></div>
         </a>
 
-        <a class="card" data-arr="3e" href="https://www.terrapizzaparis.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.86444" data-lng="2.35441" data-arr="3e" href="https://www.terrapizzaparis.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Terra%20Pizza.jpg" alt="Terra Pizza" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Terra Pizza</div><div class="card-meta"><span class="tag tag-arr">3<sup>e</sup> · rue des Gravilliers</span></div></div>
         </a>
 
-        <a class="card" data-arr="5e" href="https://www.osteria-brutto.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.84248" data-lng="2.35137" data-arr="5e" href="https://www.osteria-brutto.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="L'Osteria%20Brutto.jpg" alt="L'Osteria Brutto" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">L'Osteria Brutto</div><div class="card-meta"><span class="tag tag-arr">5<sup>e</sup> · rue Gracieuse</span></div></div>
         </a>
 
-        <a class="card" data-arr="6e" href="https://www.pizzachic.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85019" data-lng="2.3307" data-arr="6e" href="https://www.pizzachic.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Pizza%20Chic.jpg" alt="Pizza Chic" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Pizza Chic</div><div class="card-meta"><span class="tag tag-arr">6<sup>e</sup> · rue de Mézières</span></div></div>
         </a>
 
-        <a class="card" data-arr="9e" href="https://papacionuparis.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87481" data-lng="2.34278" data-arr="9e" href="https://papacionuparis.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Papacionu.jpg" alt="Le Papacionu" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Papacionu</div><div class="card-meta"><span class="tag tag-arr">9<sup>e</sup> · rue Cadet</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://www.redsauce.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87269" data-lng="2.3522" data-arr="10e" href="https://www.redsauce.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Red%20Sauce.jpg" alt="Red Sauce" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Red Sauce</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · cour des Petites Écuries</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://www.bigmammagroup.com/italian-restaurants/libertino" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87555" data-lng="2.35015" data-arr="10e" href="https://www.bigmammagroup.com/italian-restaurants/libertino" target="_blank" rel="noopener">
           <div class="card-img"><img src="Libertino.jpg" alt="Libertino" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Libertino</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue de Paradis</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://vafamoc.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87309" data-lng="2.3617" data-arr="10e" href="https://vafamoc.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Vafamoc.jpg" alt="Vafamoc" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Vafamoc</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue des Vinaigriers</span></div></div>
         </a>
 
-        <div class="card" data-arr="11e">
+        <div class="card" data-lat="48.85497" data-lng="2.37584" data-arr="11e">
           <div class="card-img"><img src="Mio%20Posto.jpg" alt="Mio Posto" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Mio Posto</div><div class="card-meta"><span class="tag tag-arr">11<sup>e</sup> · rue Keller</span></div></div>
         </div>
 
-        <a class="card" data-arr="15e" href="https://fratellicastellano2019.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.84768" data-lng="2.29445" data-arr="15e" href="https://fratellicastellano2019.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Fratelli Castellano" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Fratelli Castellano</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · rue Fondary</span></div></div>
         </a>
@@ -1035,57 +1103,57 @@
       <div class="category-line"></div>
       <div class="cards">
 
-        <a class="card" data-arr="1er" href="https://www.kunitoraya.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.8659" data-lng="2.33677" data-arr="1er" href="https://www.kunitoraya.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Kunitoraya.jpg" alt="Kunitoraya" loading="lazy" onerror="this.parentElement.classList.add('hidden')"><span class="photo-credit" data-href="https://commons.wikimedia.org/wiki/File:Kunitoraya,_5_Rue_Villedo_75001_Paris,_France_01.jpg" title="Photo recadrée, via Wikimedia Commons">© Guilhem Vellut · CC BY 2.0</span></div>
           <div class="card-body"><div class="card-name">Kunitoraya</div><div class="card-meta"><span class="tag tag-arr">1<sup>er</sup> · rue Villedo</span><span class="tag tag-cuisine" data-i18n="t-japonais">Japonais</span></div></div>
         </a>
 
-        <a class="card" data-arr="1er" href="https://jantchi.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.86604" data-lng="2.33599" data-arr="1er" href="https://jantchi.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Jantchi" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Jantchi</div><div class="card-meta"><span class="tag tag-arr">1<sup>er</sup> · rue Thérèse</span><span class="tag tag-cuisine" data-i18n="t-coreen">Coréen</span></div></div>
         </a>
 
-        <div class="card" data-arr="2e">
+        <div class="card" data-lat="48.86471" data-lng="2.34718" data-arr="2e">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1562802378-063ec186a863?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Vieng Siam" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Vieng Siam</div><div class="card-meta"><span class="tag tag-arr">2<sup>e</sup> · rue Tiquetonne</span><span class="tag tag-cuisine" data-i18n="t-thai">Thaïlandais</span></div></div>
         </div>
 
-        <a class="card" data-arr="3e" href="https://www.instagram.com/tanori.paris/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.86484" data-lng="2.357" data-arr="3e" href="https://www.instagram.com/tanori.paris/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Tanori" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Tanori</div><div class="card-meta"><span class="tag tag-arr">3<sup>e</sup> · rue Volta</span><span class="tag tag-cuisine" data-i18n="t-japonais">Japonais</span></div></div>
         </a>
 
-        <a class="card" data-arr="7e" href="https://restaurant7nouilles.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85688" data-lng="2.30341" data-arr="7e" href="https://restaurant7nouilles.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Restaurant 7 Nouilles" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Restaurant 7 Nouilles</div><div class="card-meta"><span class="tag tag-arr">7<sup>e</sup> · rue de l'Exposition</span><span class="tag tag-cuisine" data-i18n="t-chinois">Chinois</span></div></div>
         </a>
 
-        <a class="card" data-arr="8e" href="https://www.imperialtreasure.com/france/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87045" data-lng="2.29921" data-arr="8e" href="https://www.imperialtreasure.com/france/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Imperial Treasure" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Imperial Treasure</div><div class="card-meta"><span class="tag tag-arr">8<sup>e</sup> · rue de Bassano</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://lepetitcambodge.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87167" data-lng="2.36811" data-arr="10e" href="https://lepetitcambodge.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Petit%20Cambodge.jpg" alt="Le Petit Cambodge" loading="lazy" onerror="this.parentElement.classList.add('hidden')"><span class="photo-credit" data-href="https://commons.wikimedia.org/wiki/File:F9146_Paris_10e_rue_Bichat_cafe_Le_petit_Cambodge_rwk.jpg" title="Photo recadrée, via Wikimedia Commons">© Mbzt · CC BY 4.0</span></div>
           <div class="card-body"><div class="card-name">Le Petit Cambodge</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue Alibert</span><span class="tag tag-cuisine" data-i18n="t-cambodgien">Cambodgien</span></div></div>
         </a>
 
-        <div class="card" data-arr="13e">
+        <div class="card" data-lat="48.82986" data-lng="2.35643" data-arr="13e">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Mala Mala" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Mala Mala</div><div class="card-meta"><span class="tag tag-arr">13<sup>e</sup> · av. d'Italie</span></div></div>
         </div>
 
-        <div class="card" data-arr="15e">
+        <div class="card" data-lat="48.84528" data-lng="2.29301" data-arr="15e">
           <div class="card-img"><img src="Bokko.jpg" alt="Bokko" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Bokko</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · place du Commerce</span><span class="tag tag-cuisine" data-i18n="t-coreen">Coréen</span></div></div>
         </div>
 
-        <a class="card" data-arr="15e" href="https://cheztonton.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.84484" data-lng="2.29634" data-arr="15e" href="https://cheztonton.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Chez Tonton" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Chez Tonton</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · rue Gramme</span><span class="tag tag-cuisine" data-i18n="t-chinois">Chinois</span></div></div>
         </a>
 
-        <a class="card" data-arr="panoramas" href="https://gyozabar.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.8712" data-lng="2.34168" data-arr="panoramas" href="https://gyozabar.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Gyoza%20Bar.jpg" alt="Gyoza Bar" loading="lazy" onerror="this.parentElement.classList.add('hidden')"><span class="photo-credit" data-href="https://commons.wikimedia.org/wiki/File:Gyoza_@_Gyoza_Bar_@_Paris_(15271572889).jpg" title="Photo recadrée, via Wikimedia Commons">© Guilhem Vellut · CC BY 2.0</span></div>
           <div class="card-body"><div class="card-name">Gyoza Bar</div><div class="card-meta"><span class="tag tag-arr">Passage des Panoramas</span><span class="tag tag-cuisine" data-i18n="t-japonais">Japonais</span></div></div>
         </a>
@@ -1102,42 +1170,42 @@
       <div class="category-line"></div>
       <div class="cards">
 
-        <a class="card" data-arr="9e" href="https://www.miznonparis.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87295" data-lng="2.34261" data-arr="9e" href="https://www.miznonparis.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Miznon.jpg" alt="Miznon" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Miznon</div><div class="card-meta"><span class="tag tag-arr">9<sup>e</sup> · rue de la Grange Batelière</span><span class="tag tag-cuisine" data-i18n="t-israelien">Israélien</span></div></div>
         </a>
 
-        <div class="card" data-arr="9e">
+        <div class="card" data-lat="48.87535" data-lng="2.34612" data-arr="9e">
           <div class="card-img"><img src="Maison%20de%20la%20Culture%20Armenienne.jpg" alt="Maison de la Culture Arménienne" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Maison de la Culture Arménienne</div><div class="card-meta"><span class="tag tag-arr">9<sup>e</sup> · rue Bleue</span><span class="tag tag-cuisine" data-i18n="t-armenien">Arménien</span></div></div>
         </div>
 
-        <a class="card" data-arr="9e" href="https://www.blackbeansmexicain.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87488" data-lng="2.34531" data-arr="9e" href="https://www.blackbeansmexicain.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Black Beans" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Black Beans</div><div class="card-meta"><span class="tag tag-arr">9<sup>e</sup> · rue de Trévise</span><span class="tag tag-cuisine" data-i18n="t-mexicain">Mexicain</span></div></div>
         </a>
 
-        <a class="card" data-arr="10e" href="https://buenas.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87349" data-lng="2.35472" data-arr="10e" href="https://buenas.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Buenas.jpg" alt="Buenas" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Buenas</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue du Fg Saint-Denis</span><span class="tag tag-cuisine" data-i18n="t-espagnol">Espagnol</span></div></div>
         </a>
 
-        <a class="card" data-arr="2e" href="https://ibrik.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.86874" data-lng="2.34674" data-arr="2e" href="https://ibrik.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Ibrik.jpg" alt="Ibrik" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Ibrik</div><div class="card-meta"><span class="tag tag-arr">2<sup>e</sup> · rue de Mulhouse</span><span class="tag tag-cuisine" data-i18n="t-balkans">Balkans</span></div></div>
         </a>
 
-        <a class="card" data-arr="17e" href="https://nirvana-inde-paris.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.8799" data-lng="2.32659" data-arr="17e" href="https://nirvana-inde-paris.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1551183053-bf91798d047b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Nirvana Inde" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Nirvana Inde</div><div class="card-meta"><span class="tag tag-arr">17<sup>e</sup> · rue de Moscou</span><span class="tag tag-cuisine" data-i18n="t-indien">Indien</span></div></div>
         </a>
 
-        <a class="card" data-arr="clichy" href="https://www.leposto9.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.89801" data-lng="2.30711" data-arr="clichy" href="https://www.leposto9.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300&q=80" alt="Posto 9" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Posto 9</div><div class="card-meta"><span class="tag tag-arr">Clichy</span><span class="tag tag-cuisine" data-i18n="t-bresilien">Brésilien</span></div></div>
         </a>
 
-        <a class="card" data-arr="5e" href="https://nossa-paris.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.8474" data-lng="2.34814" data-arr="5e" href="https://nossa-paris.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Nossa.jpg" alt="Nossa" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Nossa</div><div class="card-meta"><span class="tag tag-arr">5<sup>e</sup> · rue de l'École Polytechnique</span><span class="tag tag-cuisine" data-i18n="t-portugais">Portugais</span></div></div>
         </a>
@@ -1154,18 +1222,18 @@
       <div class="category-line"></div>
       <div class="cards">
 
-        <a class="card" data-arr="10e" href="https://www.dumboparis.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.87342" data-lng="2.35281" data-arr="10e" href="https://www.dumboparis.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Dumbo.jpg" alt="Dumbo" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Dumbo</div><div class="card-meta"><span class="tag tag-arr">10<sup>e</sup> · rue des Petites Écuries</span></div></div>
         </a>
 
 
-        <a class="card" data-arr="15e" href="https://lavillareine.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85269" data-lng="2.30895" data-arr="15e" href="https://lavillareine.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Villa%20Reine.jpg" alt="La Villa Reine" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Villa Reine</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · av. Duquesne</span></div></div>
         </a>
 
-        <a class="card" data-arr="15e" href="https://www.lacabane47.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="48.85063" data-lng="2.30057" data-arr="15e" href="https://www.lacabane47.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Cabane%2047.jpg" alt="La Cabane 47" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Cabane 47</div><div class="card-meta"><span class="tag tag-arr">15<sup>e</sup> · av. de la Motte-Picquet</span></div></div>
         </a>
@@ -1188,43 +1256,43 @@
       <div class="category-line"></div>
       <div class="cards">
 
-        <a class="card" href="https://www.tavarnlorient.bzh/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.74666" data-lng="-3.35824" href="https://www.tavarnlorient.bzh/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Morvan.jpg" alt="Le Morvan" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Morvan</div><div class="card-meta"><span class="tag tag-arr">Lorient · place Polig Monjarret</span></div></div>
         </a>
 
-        <a class="card" href="https://www.le-neptune-lorient.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.73499" data-lng="-3.36619" href="https://www.le-neptune-lorient.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Neptune.jpg" alt="Le Neptune" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Neptune</div><div class="card-meta"><span class="tag tag-arr">Lorient · av. de la Perrière</span></div></div>
         </a>
 
-        <a class="card" href="https://www.facebook.com/lavillamargaret/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.71806" data-lng="-3.36904" href="https://www.facebook.com/lavillamargaret/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Villa%20Margaret.jpg" alt="La Villa Margaret" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Villa Margaret</div><div class="card-meta"><span class="tag tag-arr">Larmor-Plage · place de Kernevel</span></div></div>
         </a>
 
-        <a class="card" href="https://www.domaine-locguenole.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.76986" data-lng="-3.28308" href="https://www.domaine-locguenole.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Chateau%20de%20Locguenole.jpg" alt="Le Château de Locguénolé" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Château de Locguénolé</div><div class="card-meta"><span class="tag tag-arr">Kervignac · lieu-dit Locguénolé</span></div></div>
         </a>
 
-        <div class="card">
+        <div class="card" data-lat="47.74485" data-lng="-3.37086">
           <div class="card-img"><img src="Le%20Jardin%20des%20Cures.jpg" alt="Le Jardin des Curés" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Jardin des Curés</div><div class="card-meta"><span class="tag tag-arr">Lorient · rue Bayard</span></div></div>
         </div>
 
-        <a class="card" href="https://www.clubbulot.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.74413" data-lng="-3.3508" href="https://www.clubbulot.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Bulot%20Bulot.jpg" alt="Bulot Bulot" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Bulot Bulot</div><div class="card-meta"><span class="tag tag-arr">Lorient · quai du Péristyle</span></div></div>
         </a>
 
-        <a class="card" href="https://www.facebook.com/lepoulpelorient/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.73421" data-lng="-3.36546" href="https://www.facebook.com/lepoulpelorient/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Poulpe.jpg" alt="Le Poulpe" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Poulpe</div><div class="card-meta"><span class="tag tag-arr">Lorient · av. de la Perrière</span></div></div>
         </a>
 
 
-        <a class="card" href="https://www.leclosmargaux.fr/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.74869" data-lng="-3.36469" href="https://www.leclosmargaux.fr/" target="_blank" rel="noopener">
           <div class="card-img"><img src="Le%20Clos%20Margaux.jpg" alt="Le Clos Margaux" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Le Clos Margaux</div><div class="card-meta"><span class="tag tag-arr">Lorient · rue Léo le Bourgo</span></div></div>
         </a>
@@ -1241,22 +1309,22 @@
       <div class="category-line"></div>
       <div class="cards">
 
-        <a class="card" href="https://www.facebook.com/p/La-Guinguette-de-Toulhars-61561217457699/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.70937" data-lng="-3.37545" href="https://www.facebook.com/p/La-Guinguette-de-Toulhars-61561217457699/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Guinguette%20de%20Thoulars.jpg" alt="La Guinguette de Thoulars" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Guinguette de Thoulars</div><div class="card-meta"><span class="tag tag-arr">Larmor-Plage · bd de Toulhars</span></div></div>
         </a>
 
-        <div class="card">
+        <div class="card" data-lat="47.63931" data-lng="-3.45485">
           <div class="card-img"><img src="Bleu%20The.jpg" alt="Bleu Thé" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">Bleu Thé</div><div class="card-meta"><span class="tag tag-arr">Île de Groix · place de l'Église</span></div></div>
         </div>
 
-        <a class="card" href="https://la-cantine-des-matelots.eatbu.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.71073" data-lng="-3.35737" href="https://la-cantine-des-matelots.eatbu.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="La%20Cantine%20des%20Matelots.jpg" alt="La Cantine des Matelots" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">La Cantine des Matelots</div><div class="card-meta"><span class="tag tag-arr">Port-Louis · rue de la Pointe</span></div></div>
         </a>
 
-        <a class="card" href="https://lecumegourmande.site-solocal.com/" target="_blank" rel="noopener">
+        <a class="card" data-lat="47.7025" data-lng="-3.43138" href="https://lecumegourmande.site-solocal.com/" target="_blank" rel="noopener">
           <div class="card-img"><img src="L'Ecume%20Gourmande.jpg" alt="L'Écume Gourmande" loading="lazy" onerror="this.parentElement.classList.add('hidden')"></div>
           <div class="card-body"><div class="card-name">L'Écume Gourmande</div><div class="card-meta"><span class="tag tag-arr">Lomener · rue du Grazu</span></div></div>
         </a>
@@ -1517,6 +1585,161 @@
   document.querySelectorAll('.photo-credit').forEach(c => c.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation(); window.open(c.dataset.href, '_blank', 'noopener');
   }));
+  /* ── Recherche, carte et message vide ── */
+  (function () {
+    const T = {
+      fr: { ph: 'Nom, rue, cuisine…', list: 'Liste', map: 'Carte', locate: 'Autour de moi', empty: 'Aucune adresse ne correspond à ces filtres.', reset: 'Tout réafficher', site: 'Site', route: 'Itinéraire', noloc: 'Position indisponible' },
+      en: { ph: 'Name, street, cuisine…', list: 'List', map: 'Map', locate: 'Near me', empty: 'No address matches these filters.', reset: 'Show everything', site: 'Website', route: 'Directions', noloc: 'Location unavailable' }
+    };
+    const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
+    const t = k => T[lang()][k];
+    const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, ' ');
+    const main = document.querySelector('.main');
+    const input = document.getElementById('search-input');
+    const clearBtn = document.getElementById('search-clear');
+    const empty = document.getElementById('empty-msg');
+    const mapWrap = document.getElementById('map-wrap');
+    let query = '';
+    let view = 'list';
+
+    function cardText(card) {
+      if (!card._txt) card._txt = norm([card.querySelector('.card-name')?.textContent, card.querySelector('.card-meta')?.textContent].join(' '));
+      return card._txt;
+    }
+
+    // remplace le filtrage d'origine : filtres + recherche, pour Paris et Lorient
+    window.applyFilters = function () {
+      const root = document.getElementById('city-' + currentCity);
+      const words = norm(query).split(/\s+/).filter(Boolean);
+      let total = 0;
+      root.querySelectorAll('.category').forEach(section => {
+        const catOk = currentCity !== 'paris' || activeCat === null || section.dataset.cat === activeCat;
+        let any = false;
+        section.querySelectorAll('.card').forEach(card => {
+          const arrOk = currentCity !== 'paris' || activeArr === null || card.dataset.arr === activeArr;
+          const txt = cardText(card);
+          const qOk = words.every(w => txt.includes(w));
+          const vis = catOk && arrOk && qOk;
+          card.style.display = vis ? '' : 'none';
+          if (vis) { any = true; total++; }
+        });
+        section.style.display = any ? '' : 'none';
+      });
+      empty.hidden = total > 0;
+      if (view === 'map') refreshMarkers(true);
+    };
+
+    input.addEventListener('input', () => {
+      query = input.value;
+      clearBtn.hidden = !query;
+      applyFilters();
+    });
+    clearBtn.addEventListener('click', () => { input.value = ''; query = ''; clearBtn.hidden = true; applyFilters(); input.focus(); });
+    document.getElementById('reset-all').addEventListener('click', () => {
+      input.value = ''; query = ''; clearBtn.hidden = true;
+      if (currentCity === 'paris') {
+        document.querySelector('#row-cuisine .filter-btn').click();
+        document.querySelector('#row-arr .filter-btn').click();
+      }
+      applyFilters();
+    });
+
+    /* ── Carte (Leaflet + OpenStreetMap), chargée au premier affichage ── */
+    let map = null, layer = null, meMarker = null, leafletLoading = null;
+    function loadLeaflet() {
+      if (window.L) return Promise.resolve();
+      if (leafletLoading) return leafletLoading;
+      leafletLoading = new Promise((ok, ko) => {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';
+        css.integrity = 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H';
+        css.crossOrigin = 'anonymous';
+        document.head.appendChild(css);
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+        s.integrity = 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH';
+        s.crossOrigin = 'anonymous';
+        s.onload = ok; s.onerror = ko;
+        document.head.appendChild(s);
+      });
+      return leafletLoading;
+    }
+    function esc(s) { return (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+    function popupHtml(card) {
+      const name = card.querySelector('.card-name').textContent;
+      const meta = [...card.querySelectorAll('.card-meta .tag-arr, .card-meta .tag-cuisine')].map(e => e.textContent.replace(/^·\s*/, '')).join(' · ');
+      const img = card.querySelector('.card-img:not(.hidden) img');
+      const imgOk = img && !img.src.startsWith('https://images.unsplash') && !(img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy');
+      const route = card.querySelector('.tag-maps')?.href;
+      const site = card.getAttribute('href');
+      return '<div class="bt-pop">' + (imgOk ? '<img src="' + esc(img.src) + '" alt="">' : '') +
+        '<div class="bp-body"><div class="bp-name">' + esc(name) + '</div><div class="bp-meta">' + esc(meta) + '</div><div class="bp-links">' +
+        (site ? '<a href="' + esc(site) + '" target="_blank" rel="noopener">' + t('site') + ' ↗</a>' : '') +
+        (route ? '<a href="' + esc(route) + '" target="_blank" rel="noopener">📍 ' + t('route') + '</a>' : '') + '</div></div></div>';
+    }
+    function refreshMarkers(fit) {
+      if (!map) return;
+      layer.clearLayers();
+      const seen = new Set(), pts = [];
+      document.querySelectorAll('#city-' + currentCity + ' .card').forEach(card => {
+        if (card.style.display === 'none' || !card.dataset.lat) return;
+        const key = card.querySelector('.card-name').textContent;
+        if (seen.has(key)) return;
+        seen.add(key);
+        const ll = [+card.dataset.lat, +card.dataset.lng];
+        pts.push(ll);
+        L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="bt-pin"></div>', iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10] }), title: key })
+          .bindPopup(() => popupHtml(card), { maxWidth: 240, minWidth: 220 }).addTo(layer);
+      });
+      if (fit && pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
+    }
+    async function showMap() {
+      mapWrap.hidden = false;
+      main.classList.add('map-mode');
+      try { await loadLeaflet(); } catch (e) { mapWrap.querySelector('#map').textContent = 'Carte indisponible'; return; }
+      if (!map) {
+        map = L.map('map', { scrollWheelZoom: true, zoomControl: true });
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19, subdomains: 'abcd',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        }).addTo(map);
+        layer = L.layerGroup().addTo(map);
+      }
+      map.invalidateSize();
+      refreshMarkers(true);
+    }
+    function setView(v) {
+      view = v;
+      document.querySelectorAll('.vs-btn').forEach(b => { const on = b.dataset.view === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+      if (v === 'map') showMap();
+      else { mapWrap.hidden = true; main.classList.remove('map-mode'); }
+    }
+    document.querySelectorAll('.vs-btn').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+    document.getElementById('locate-btn').addEventListener('click', () => {
+      const lbl = document.querySelector('#locate-btn [data-l]');
+      if (!navigator.geolocation || !map) { lbl.textContent = t('noloc'); return; }
+      navigator.geolocation.getCurrentPosition(pos => {
+        const ll = [pos.coords.latitude, pos.coords.longitude];
+        if (meMarker) meMarker.setLatLng(ll);
+        else meMarker = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="bt-me"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), interactive: false, zIndexOffset: 1000 }).addTo(map);
+        map.setView(ll, 15);
+      }, () => { lbl.textContent = t('noloc'); setTimeout(() => (lbl.textContent = t('locate')), 3000); }, { enableHighAccuracy: true, timeout: 10000 });
+    });
+
+    function translate() {
+      input.placeholder = t('ph');
+      document.querySelectorAll('[data-l]').forEach(el => (el.textContent = t(el.dataset.l)));
+      clearBtn.setAttribute('aria-label', lang() === 'en' ? 'Clear search' : 'Effacer la recherche');
+    }
+    const origLang = window.setLang;
+    window.setLang = function () { const r = origLang.apply(this, arguments); translate(); if (map) refreshMarkers(false); return r; };
+    const origCity = window.switchCity;
+    window.switchCity = function () { const r = origCity.apply(this, arguments); return r; };
+    translate();
+    applyFilters();
+  })();
 </script>
 
 </body>
