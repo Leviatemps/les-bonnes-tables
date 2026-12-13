@@ -584,6 +584,12 @@
       .hero::after { bottom: 10px; }
       .category-line { margin-left: 52px; }
     }
+
+    /* plus de rayures en haut et en bas de page */
+    .hero::after, footer::before { display: none; }
+    .hero { padding-bottom: 56px; }
+    footer { padding-top: 28px; }
+    @media (max-width: 600px) { .hero { padding-bottom: 44px; } }
   </style>
 </head>
 <body>
